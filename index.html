@@ -152,7 +152,7 @@ dt{color:var(--sub)}dd{margin:0}
 <script>
 {
 const shops=[
- {id:'p1',name:'나우어데이필라테스',kind:'운동',sub:'필라테스',owners:[['김나래',18],['김다래',21]],area:'31160',pt:[386.48,263.79],addr:'경기도 군포시 삼성로 8, 4-5 드림시티 201호',hours:'월–금 09:00–22:00 / 토 09:00–12:00 / 일 11:00–13:00 / 공휴일 휴무',tel:'010-6854-9093',link:'https://pf.kakao.com/_jSnkT',one:'건강한 몸과 마음을 나눕니다.'},
+ {id:'p1',name:'나우어데이필라테스',nv:'https://naver.me/IFgVsIEk',kind:'운동',sub:'필라테스',owners:[['김나래',18],['김다래',21]],area:'31160',pt:[386.48,263.79],addr:'경기도 군포시 삼성로 8, 4-5 드림시티 201호',hours:'월–금 09:00–22:00 / 토 09:00–12:00 / 일 11:00–13:00 / 공휴일 휴무',tel:'010-6854-9093',link:'https://pf.kakao.com/_jSnkT',one:'건강한 몸과 마음을 나눕니다.'},
  {id:'p2',name:'위드카 블랙박스·네비게이션',kind:'자동차',sub:'블랙박스·네비 설치',owners:[['한승우',2]],area:'31012',pt:[391.95,274.36],q:'구운동 위드카',cards:['cards/p2-front.jpg','cards/p2-back.jpg'],addr:'경기도 수원시 권선구 수인로 193, 1층',hours:'10:00–19:00 / 일요일 휴무',tel:'010-3761-3251',one:'25년 경력의 대표가 꼼꼼히 시공합니다. 블랙박스·네비게이션 판매와 장착, 후방카메라, 전기종 A/S'},
  {id:'p3',name:'한화생명금융서비스 이해나 FP',kind:'영업',sub:'보험',mobile:true,owners:[['이해나',8]],area:'31042',cards:['cards/p3-front.jpg'],addr:'한화생명금융서비스 범계지점 (안양시 동안구)',hours:'',tel:'010-3321-2357 / 사무실 031-386-4134',one:'생명·손해보험사 13곳 비교설계, 손해사정사 소개, 한화금융서비스 신용대출 상담'},
  {id:'p4',name:'전주청기와감자탕 산본점',kind:'음식점',sub:'감자탕',owners:[['김기문',13]],area:'31160',pt:[386.5,256.3],q:'전주청기와감자탕 산본점',link:'https://m.place.naver.com/restaurant/2028165102/home',addr:'경기도 군포시 산본로343번길 9 성진빌딩 2층',hours:'월 10:00 오픈 ~ 일 22:00 마감 (그 사이 24시간 영업) / 토·일 브레이크타임 15:00–16:30',tel:'031-391-5230',one:'산본 이마트 옆 스타벅스 2층 감자탕 전문점'},
@@ -179,7 +179,7 @@ function who(s){return own(s)?esc(own(s)):'가게 정보만 공개'}
 function linkName(u){return /pf\.kakao|kakao\.com\/_/.test(u)?'카카오톡 채널':/instagram/.test(u)?'인스타그램':/naver\.me|place\.naver|map\.naver/.test(u)?'네이버 플레이스':/blog\.naver/.test(u)?'블로그':'홈페이지'}
 function isNaverPlace(u){return /naver\.me|place\.naver|map\.naver/.test(u||'')}
 function road(a){const m=String(a||'').match(/^(.*?[가-힣0-9]+(?:로|길)(?:\d+번길)?\s+\d+(?:-\d+)?)/);return m?m[1]:String(a||'').replace(/\s*\(.*\)/,'').split(',')[0]}
-function mapUrl(s){if(isNaverPlace(s.link))return s.link;return 'https://map.naver.com/p/search/'+encodeURIComponent(s.q||road(s.addr))}
+function mapUrl(s){if(s.nv)return s.nv;if(isNaverPlace(s.link))return s.link;return 'https://map.naver.com/p/search/'+encodeURIComponent(s.q||road(s.addr))}
 function base(){const t=q.trim().toLowerCase();return shops.filter(s=>(kind==='전체'||s.kind===kind)&&(!sido||s.area.startsWith(sido))&&(!t||[s.name,own(s),s.kind,s.sub,s.one,place(s)].join(' ').toLowerCase().includes(t)))}
 function list(){const b=base();return area?b.filter(s=>s.area===area):b}
 
